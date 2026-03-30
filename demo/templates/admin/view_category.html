@@ -1,0 +1,43 @@
+{% extends 'admin/base1.html' %}
+{% block title %}Add Category{% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row row-cols-1 row-cols-md-3 g-4"> <!-- Responsive grid system -->
+        {% for category in categories %}
+        <div class="col">
+            <div class="card shadow-sm">
+                <img src="{{ category.category_image.url }}" class="card-img-top" alt="Category Image" 
+                     style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h6 class="card-title">{{ category.category_name }}</h6>
+                    <p class="card-text">{{ category.category_description }}</p>
+                    <a href="{% url 'updatecategory' category.id %}" class="btn btn-primary">Edit</a>
+                    <button class="btn btn-danger" onclick="confirmDelete({{ category.id }})">Delete</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 
+<script>
+    function confirmDelete(categoryId) {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This category will be permanently deleted!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/delete_category/" + categoryId;
+            }
+        });
+    }
+</script>
+
+{% endblock %}

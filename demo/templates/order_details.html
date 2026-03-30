@@ -1,0 +1,198 @@
+{% extends 'common_links.html' %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+
+
+<!-- page-cart -->
+<section class="flat-spacing-8">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="wrap-sidebar-account">
+                    <ul class="my-account-nav">
+                        <li><span class="my-account-nav-item active">Orders</span></li>
+                        <li><a href="{% url 'customer_profile' %}" class="my-account-nav-item">Account Details</a></li>
+
+                        <li><a href="{% url 'customer_logout' %}" class="my-account-nav-item">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="wd-form-order">
+                    <div class="order-head">
+                        <div class="content">
+                            <span class="mt-8 fw-8 text-3">Order Status - </span>
+                            <div class="badge">{{ order.status }}</div>
+                            <h6 class="mt-8 fw-5">Your Order ID - #{{ order.id }}</h6>
+                        </div>
+                    </div>
+                    <div class="tf-grid-layout md-col-2 gap-15">
+                        <div class="item">
+                            <div class="text-2 text_black-2">Payment Method</div>
+                            <div class="text-2 mt_4 fw-6">{{ order.payment_method }}</div>
+                        </div>
+                        <div class="item">
+                            <div class="text-2 text_black-2">Payment Status</div>
+                            <div class="text-2 mt_4 fw-6">{{ order.payment_status }}</div>
+                        </div>
+                        <div class="item">
+                            <div class="text-2 text_black-2">Payment ID</div>
+                            <div class="text-2 mt_4 fw-6">
+                                {% if order.payment_method == 'Cash_on_delivery' %}
+                                    No Payment ID for COD
+                                {% else %}
+                                    {{ order.payment_id }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="text-2 text_black-2">Ordered Date</div>
+                            <div class="text-2 mt_4 fw-6">{{ order.created_at|date:"d M Y, H:i" }}</div>
+                        </div>
+                        <div class="item">
+                            <div class="text-2 text_black-2">Address</div>
+                            <div class="text-2 mt_4 fw-6">{{ order.address }}</div>
+                        </div>
+                    </div>
+                    <div class="widget-tabs style-has-border widget-order-tab">
+                        <ul class="widget-menu-tab">
+                            <li class="item-title active"><span class="inner">Order History</span></li>
+                            <li class="item-title"><span class="inner">Item Details</span></li>
+                            <li class="item-title"><span class="inner">Courier</span></li>
+                            <li class="item-title"><span class="inner">Receiver</span></li>
+                        </ul>
+                        <div class="widget-content-tab">
+                            <div class="widget-content-inner active">
+                                <div class="widget-timeline">
+                                    <ul class="timeline" id="order-timeline">
+                                        <li id="order-placed">
+                                            <div class="timeline-badge"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="javascript:void(0);">
+                                                    <div class="text-2 fw-6">Order Placed</div>
+                                                    <span id="order-placed-date"></span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li id="product-packaging">
+                                            <div class="timeline-badge"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="javascript:void(0);">
+                                                    <div class="text-2 fw-6">Product Packaging</div>
+                                                    <span id="product-packaging-date"></span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li id="product-shipped">
+                                            <div class="timeline-badge"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="javascript:void(0);">
+                                                    <div class="text-2 fw-6">Product Shipped</div>
+                                                    <span id="product-shipped-date"></span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li id="order-delivered">
+                                            <div class="timeline-badge"></div>
+                                            <div class="timeline-box">
+                                                <a class="timeline-panel" href="javascript:void(0);">
+                                                    <div class="text-2 fw-6">Order Delivered</div>
+                                                    <span id="order-delivered-date"></span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="widget-content-inner">
+                                {% for item in cart_items %}
+                                <div class="order-head">
+                                    <figure class="img-product">
+                                        <img src="{{ item.product_image.url }}" alt="product">
+                                    </figure>
+                                    <div class="content">
+                                        <div class="text-2 fw-6">{{ item.product_name }}</div>
+                                        <div class="mt_4"><span class="fw-6">Price : </span>₹{{ item.product_price }}</div>
+                                        <div class="mt_4"><span class="fw-6">Quantity :</span> {{ item.quantity }}</div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                <ul>
+                                    <li class="d-flex justify-content-between text-2">
+                                        <span>Total Price</span>
+                                        <span class="fw-6">₹{{ order.total_amount }}</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="widget-content-inner">
+                                <p>Our courier service is dedicated to providing fast, reliable, and secure delivery solutions tailored to meet your needs. Whether you're sending documents, parcels, or larger shipments, our team ensures that your items are handled with the utmost care and delivered on time. With a commitment to customer satisfaction, real-time tracking, and a wide network of routes, we make it easy for you to send and receive packages both locally and internationally. Choose our service for a seamless and efficient delivery experience.</p>
+                            </div>
+                            <div class="widget-content-inner">
+                                <p class="text-2 text_success">Thank you! Your order has been received</p>
+                                <ul class="mt_20">
+                                    <li>Order Number : <span class="fw-7">#{{ order.id }}</span></li>
+                                    <li>Date : <span class="fw-7">{{ order.created_at|date:"d M Y, H:i" }}</span></li>
+                                    <li>Total : <span class="fw-7">₹{{ order.total_amount }}</span></li>
+                                    <li>Payment Methods : <span class="fw-7">{{ order.payment_method }}</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- /page-cart -->
+
+
+<script>
+    const orderData = {
+        status: "{{ order.status }}",
+        created_at: "{{ order.created_at|date:'Y-m-d H:i' }}",
+        courier_service: "FedEx World Service Center",
+        tracking_number: "2307-3215-6759",
+    };
+
+    function updateTimeline() {
+        const timeline = document.getElementById('order-timeline');
+        document.querySelectorAll('.timeline-badge').forEach(badge => {
+            badge.classList.remove('success');
+        });
+
+        if (orderData.status !== "Cancelled") {
+            document.getElementById('order-placed-date').textContent = orderData.created_at;
+            document.querySelector('#order-placed .timeline-badge').classList.add('success');
+        }
+
+        if (orderData.status === "Packed" || orderData.status === "On The Way" || orderData.status === "Delivered") {
+            document.getElementById('product-packaging-date').textContent = orderData.created_at;
+            document.querySelector('#product-packaging .timeline-badge').classList.add('success');
+        }
+
+        if (orderData.status === "On The Way" || orderData.status === "Delivered") {
+            document.getElementById('product-shipped-date').textContent = orderData.created_at;
+            document.querySelector('#product-shipped .timeline-badge').classList.add('success');
+        }
+
+        if (orderData.status === "Delivered") {
+            document.getElementById('order-delivered-date').textContent = orderData.created_at;
+            document.querySelector('#order-delivered .timeline-badge').classList.add('success');
+        }
+
+        if (orderData.status === "Cancelled") {
+            timeline.innerHTML = `<li>
+                <div class="timeline-badge danger"></div>
+                <div class="timeline-box">
+                    <a class="timeline-panel" href="javascript:void(0);">
+                        <div class="text-2 fw-6">Order Cancelled</div>
+                        <span>${orderData.created_at}</span>
+                    </a>
+                </div>
+            </li>`;
+        }
+    }
+
+    updateTimeline();
+</script>
+{% endblock %}

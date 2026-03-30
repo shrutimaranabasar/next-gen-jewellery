@@ -1,0 +1,44 @@
+{% extends 'admin/base1.html' %}
+{% block title %}Add Category{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h4 class="mb-4">Add Category</h4>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="category_name" class="form-label">Category Name</label>
+                <input type="text" class="form-control" id="category_name" name="category_name" required>
+            </div>
+            <div class="mb-3">
+                <label for="category_description" class="form-label">Category Description</label>
+                <textarea class="form-control" id="category_description" name="category_description" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="category_image" class="form-label">Category Image</label>
+                <input type="file" class="form-control" id="category_image" name="category_image">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+    {% for message in messages %}
+        <script>
+            Swal.fire({
+                title: "Success!",
+                text: "{{ message }}",
+                icon: "success",
+                timer: 2000,  // Auto-close after 2 seconds
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = "{% url 'viewcategory' %}";  // Redirect after Swal closes
+            });
+        </script>
+    {% endfor %}
+{% endif %}
+{% endblock %}

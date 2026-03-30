@@ -1,0 +1,360 @@
+
+{% extends 'common_links.html' %}
+{% block title %}Product Details{% endblock %}
+{% block content %}
+    
+        <!-- default -->
+        <section class="flat-spacing-4 pt_0">
+            <div class="tf-main-product section-image-zoom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="tf-product-media-wrap sticky-top">
+                                <div class="thumbs-slider">
+                                    <div dir="ltr" class="swiper tf-product-media-main" id="gallery-swiper-started">
+                                        <div class="swiper-wrapper" >
+                                                <a  target="_blank" class="item" data-pswp-width="606px" data-pswp-height="606px">
+                                                    <img class="tf-image-zoom lazyload" data-zoom="{{ product.product_image.url }}" data-src="{{ product.product_image.url }}" src="{{ product.product_image.url }}" alt="">
+                                                </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+    <div class="tf-product-info-wrap position-relative">
+        <div class="tf-product-info-list other-image-zoom">
+            <div class="tf-product-info-title">
+                <h5>{{ product.product_name }}</h5>
+            </div>
+            <div class="tf-product-info-price">
+                <div class="price-on-sale text_black">
+                    <del style="color: red; margin-right: 5px;">Rs. {{ product.product_mrp }}</del>  
+                    <b>Rs. {{ product.product_price }}</b> 
+                </div>
+            </div>
+
+            <div class="tf-product-info-liveview">
+                <div class="liveview-count" style="padding: 5px;"> {{ product.stock }}</div>
+                                        <p class="fw-6" style="font-size:large;">{{ product.product_weight }} (Per Item)</p>
+                                    </div>
+                                    <div class="tf-product-info-liveview">
+                                        <p class="fw-6" style="font-size:medium; color: rgb(13, 116, 21);">Best Seller - {{ product.product_brand }}</p>
+                                    </div>
+                                    <div class="tf-product-info-liveview">
+                                        <p class="fw-6" style="font-size: large;">Available items ( {{ product.quantity }} )</p>
+                                    </div>
+                                    <div class="tf-product-info-liveview">
+                                        <p class="fw-6" style="font-size: large;">Material - {{ product.material }}</p>
+                                    </div>
+
+                            
+                            
+                        <div class="d-flex align-items-center">
+                                <!-- The updated button -->
+    <div class="d-flex align-items-center">
+        <!-- IMPORTANT: Replace 'YOUR_PRODUCT_ID_HERE' with the actual product ID.
+             In a Django template, this would typically be something like '{{ product.id }}' -->
+  
+
+
+        {% if product.quantity > 0 %}
+<a href="#" onclick="addToCart('{{ product.id }}')" class="your-link-class" style="padding: 10px;">
+    <button type="button" 
+                class="tf-btn btn-fill justify-content-center fw-6 fs-16
+                       flex-grow-1 animate-hover-btn p-3 rounded-lg">
+            <span>Add to cart</span>
+        </button>
+</a>
+{% else %}
+    <a href="javascript:void(0);" onclick="outOfStockAlert()" class="box-icon disabled">
+        <span class="text-button">Out of Stock</span>
+        <span class="tooltip">Out of Stock</span>
+    </a>
+{% endif %}
+    </div>
+
+                            <a href="javascript:void(0);" class="tf-product-btn-wishlist hover-tooltip box-icon bg_white wishlist btn-icon-action" 
+                               onclick="addToWishlist('{{ product.id }}')">
+                                <span class="icon icon-heart" id="wishlist-icon-{{ product.id }}"></span>
+                                <span class="tooltip">Add to Wishlist</span>
+                                <span class="icon icon-heart"></span>
+                            </a>
+                        </div>
+            
+
+        </div>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /default -->
+        <!-- tabs -->
+        <section class="flat-spacing-17 pt_0">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="widget-tabs style-has-border">
+                            <ul class="widget-menu-tab">
+                                <li class="item-title active">
+                                    <span class="inner">Description</span>
+                                </li>
+                                <li class="item-title">
+                                    <span class="inner">Additional Information</span>
+                                </li>
+                                <li class="item-title">
+                                    <span class="inner">Review</span>
+                                </li>
+                            </ul>
+                            <div class="widget-content-tab">
+                                <div class="widget-content-inner active">
+    <div class="">
+        <p class="mb_30">
+            {{ product.product_description|default:"No description available." }}
+        </p>
+    </div>
+</div>
+<div class="widget-content-inner">
+    <table class="tf-pr-attrs">
+        <tbody>
+            <tr class="tf-attr-pa-weight">
+                <th class="tf-attr-label">Weight</th>
+                <td class="tf-attr-value">
+                    <p><b>{{ product.product_weight }}</b></p>
+                </td>
+            </tr>
+            <tr class="tf-attr-pa-brand">
+                <th class="tf-attr-label">Brand</th>
+                <td class="tf-attr-value">
+                    <p><b>{{ product.product_brand }}</b></p>
+                </td>
+            </tr>
+            <tr class="tf-attr-pa-material">
+                <th class="tf-attr-label">Material</th>
+                <td class="tf-attr-value">
+                    <p><b>{{ product.material }}</b></p>
+                </td>
+            </tr>
+            <tr class="tf-attr-pa-gemstone">
+                <th class="tf-attr-label">Gemstone Type</th>
+                <td class="tf-attr-value">
+                    <p>{{ product.gemstone_type|default:"N/A" }}</p>
+                </td>
+            </tr>
+            <tr class="tf-attr-pa-size">
+                <th class="tf-attr-label">Size</th>
+                <td class="tf-attr-value">
+                    <p>{{ product.size|default:"N/A" }}</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+                                {% load static %}
+<div class="widget-content-inner">
+    <div class="tab-reviews write-cancel-review-wrap">
+        <div class="tab-reviews-heading">
+            <div class="top">
+                <div class="text-center">
+                    <h1 class="number fw-6">{{ average_rating|floatformat:1 }}</h1>
+                    <div class="list-star">
+                        {% for _ in "12345"|make_list %}
+                            <i class="icon icon-star {% if forloop.counter <= average_rating %}filled{% endif %}"></i>
+                        {% endfor %}
+                    </div>
+                    <p>({{ reviews.count }} Ratings)</p>
+                </div>
+            </div>
+            <div>
+                {% if user.is_authenticated %}
+                    <button class="tf-btn btn-outline-dark fw-6 btn-write-review" onclick="toggleReviewForm()">Write a Review</button>
+                {% else %}
+                    <a href="{% url 'customer_login' %}?next={{ request.path }}" class="tf-btn btn-outline-dark fw-6">Login to Write a Review</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Review Form (Only for Logged-in Users) -->
+        {% if user.is_authenticated %}
+        <form class="form-write-review write-review-wrap" id="review-form" style="display: none;" method="POST" action="{% url 'submit_review' product.id %}">
+            {% csrf_token %}
+            <h5>Write a Review:</h5><br/>
+            <div class="list-rating-check">
+                {% for i in "12345"|make_list %}
+                    <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" required />
+                    <label for="star{{ i }}" title="{{ i }} star{{ i|pluralize }}"></label>
+                {% endfor %}
+            </div><br/>
+            <div class="form-content">
+                <fieldset class="box-field">
+                    <label class="label">Review Title</label>
+                    <input type="text" placeholder="Give your review a title" name="title" required>
+                </fieldset>
+                <fieldset class="box-field">
+                    <label class="label">Review</label>
+                    <textarea rows="4" placeholder="Write your comment here" name="content" required></textarea>
+                </fieldset>
+            </div>
+            <div class="button-submit d-flex gap-10">
+                <button class="tf-btn btn-fill animate-hover-btn" type="submit">Submit Review</button>
+                <button class="tf-btn btn-outline-dark animate-hover-btn" type="button" onclick="toggleReviewForm()">Cancel</button>
+            </div>
+        </form>
+        {% endif %}
+
+        <!-- Display All Reviews -->
+        <div class="reply-comment">
+            <div class="reply-comment-wrap">
+                {% for review in reviews %}
+                <div class="reply-comment-item">
+                    <div class="user">
+                        <div>
+                            <h6><a href="#" class="link">{{ review.title }}</a></h6>
+                            <div class="list-star">
+                                {% for _ in "12345"|make_list %}
+                                    <i class="icon icon-star {% if forloop.counter <= review.rating %}filled{% endif %}"></i>
+                                {% endfor %}
+                            </div>
+                            <div class="day text_black-2">{{ review.created_at|date:"d M Y" }}</div>
+                        </div>
+                    </div>
+                    <p class="text_black-2">{{ review.content }}</p>
+                </div>
+                {% empty %}
+                <p>No reviews yet. Be the first to review!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+function toggleReviewForm() {
+    const form = document.getElementById('review-form');
+    form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+$(document).ready(function() {
+    $('#review-form').on('submit', function(e) {
+        e.preventDefault();
+        const form = $(this);
+        
+        $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: form.serialize(),
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    Swal.fire('Success', 'Your review has been submitted!', 'success').then(() => {
+                        location.reload(); // Refresh to show new review
+                    });
+                    form[0].reset();
+                    toggleReviewForm();
+                } else {
+                    Swal.fire('Error', response.error || 'Failed to submit review.', 'error');
+                }
+            },
+            error: function() {
+                Swal.fire('Error', 'An error occurred while submitting your review.', 'error');
+            }
+        });
+    });
+});
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+            
+
+<script>
+    function addToCart(productId) {
+    fetch(`/cart/add/${productId}/`, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}",
+            "Content-Type": "application/json"
+        }
+    })
+    .then(response => response.json().then(data => ({ status: response.status, data: data }))) 
+    .then(({ status, data }) => {
+        console.log("Response Data:", data);  // 🔹 Debugging: Check response in console
+
+        if (status === 403) { 
+            Swal.fire({
+                icon: "warning",
+                title: "Login Required",
+                text: "Please log in to add items to your cart.",
+                showConfirmButton: true,
+                confirmButtonText: "Login",
+                showCancelButton: true,
+                cancelButtonText: "Cancel"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "/customer_login";
+                }
+            });
+        } else if (status === 400) { 
+            Swal.fire({
+                icon: "warning",
+                title: "Stock Limit Exceeded",
+                text: data.error,  
+                showConfirmButton: true
+            });
+        } else if (status === 200) { 
+            console.log("Item Added to Cart:", data.message);  // 🔹 Debugging: Ensure this runs
+            
+            // ✅ Show success message when added to cart
+            Swal.fire({
+                icon: "success",
+                title: "Added to Cart!",
+                text: data.message,
+                showConfirmButton: false,
+                timer: 1500
+            }).then(() => {
+                location.reload();  // Reload the page after success message
+            });
+
+            // ✅ Update cart count dynamically
+            if (document.querySelector(".cart-count")) {
+                document.querySelector(".cart-count").textContent = data.cart_count;
+            }
+
+            if (document.querySelector(".cart-total-price")) {
+                document.querySelector(".cart-total-price").textContent = "Rs. " + data.cart_total_price + ".00";
+            }
+        } else {
+            throw new Error("Unexpected response");
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "An error occurred while adding the product to the cart.",
+            showConfirmButton: true
+        });
+    });
+}
+
+</script>
+                                
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /tabs -->
+    </div>
+
+
+
+
+{% endblock %}

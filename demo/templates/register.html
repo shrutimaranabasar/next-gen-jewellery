@@ -1,0 +1,192 @@
+
+{% extends 'common_links.html' %}
+{% block content %}
+                        
+
+
+
+
+
+    
+
+        <section class="flat-spacing-10">
+            <div class="container">
+                <div class="form-register-wrap">
+                    <div class="flat-title align-items-start gap-0 mb_30 px-0">
+                        <h5 class="mb_18">Register</h5>
+                        <p class="text_black-2">Sign up for early Sale access plus tailored new arrivals, trends and promotions. To opt out, click unsubscribe in our emails</p>
+                    </div>
+                    <div>
+                        <form class="" id="register-form" action="#" method="post" accept-charset="utf-8" data-mailchimp="true">
+                            {% csrf_token %}
+                            <div class="tf-field style-1 mb_15">
+                                <input class="tf-field-input tf-input" placeholder=" " type="text" id="property1" name="first_name" required>
+                                <label class="tf-field-label fw-4 text_black-2" for="property1">First name</label>
+                                <span id="first-name-error" class="error-message text-danger"></span>
+                            </div>
+                            <div class="tf-field style-1 mb_15">
+                                <input class="tf-field-input tf-input" placeholder=" " type="text" id="property2" name="last_name" required>
+                                <label class="tf-field-label fw-4 text_black-2" for="property2">Last name</label>
+                                <span id="last-name-error" class="error-message text-danger"></span>
+                            </div>
+                            <div class="tf-field style-1 mb_15">
+                                <input class="tf-field-input tf-input" placeholder=" " type="email" id="property3" name="email" required>
+                                <label class="tf-field-label fw-4 text_black-2" for="property3">Email *</label>
+                                <span id="email-error" class="error-message text-danger"></span>
+                            </div>
+                            <div class="tf-field style-1 mb_15">
+                                <input class="tf-field-input tf-input" placeholder=" " type="tel" id="property4" name="phone" required>
+                                <label class="tf-field-label fw-4 text_black-2" for="property3">Phone *</label>
+                                <span id="phone-error" class="error-message text-danger"></span>
+                            </div>
+                            <div class="tf-field style-1 mb_30">
+                                <input class="tf-field-input tf-input" placeholder=" " type="password" id="property5" name="password" required>
+                                <label class="tf-field-label fw-4 text_black-2" for="property4">Password *</label>
+                                <span id="password-error" class="error-message text-danger"></span>
+                            </div>
+                            <div class="mb_20">
+                                <button type="submit" class="tf-btn w-100 radius-3 btn-fill animate-hover-btn justify-content-center">Register</button>
+                            </div>
+                            <div class="text-center">
+                                <a href="/customer_login" class="tf-btn btn-line">Already have an account? Log in here<i class="icon icon-arrow1-top-left"></i></a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {% if messages %}
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                `{% for message in messages %}`
+                Swal.fire({
+                    title: "{% if message.tags == 'success' %}Success{% else %}Error{% endif %}",
+                    text: "{{ message }}",
+                    icon: "{% if message.tags == 'success' %}success{% else %}error{% endif %}",
+                    confirmButtonText: "OK"
+                });
+                `{% endfor %}`
+            });
+        </script>
+    {% endif %}
+
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent form submission
+    
+            // Clear previous error messages
+            clearErrors();
+    
+            // Validate inputs
+            const firstNameValid = validateFirstName();
+            const lastNameValid = validateLastName();
+            const emailValid = validateEmail();
+            const phoneValid = validatePhone();
+            const passwordValid = validatePassword();
+    
+            // If all inputs are valid, submit the form
+            if (firstNameValid && lastNameValid && emailValid && phoneValid && passwordValid) {
+                this.submit();
+            }
+        });
+    
+        function validateFirstName() {
+            const firstName = document.getElementById('property1').value.trim();
+            const regex = /^[A-Za-z]+$/; // Only letters allowed
+            if (!firstName) {
+                showError('first-name-error', 'First name is required.');
+                return false;
+            } else if (!regex.test(firstName)) {
+                showError('first-name-error', 'First name should contain only letters.');
+                return false;
+            }
+            return true;
+        }
+    
+        function validateLastName() {
+            const lastName = document.getElementById('property2').value.trim();
+            const regex = /^[A-Za-z]+$/; // Only letters allowed
+            if (!lastName) {
+                showError('last-name-error', 'Last name is required.');
+                return false;
+            } else if (!regex.test(lastName)) {
+                showError('last-name-error', 'Last name should contain only letters.');
+                return false;
+            }
+            return true;
+        }
+    
+        function validateEmail() {
+            const email = document.getElementById('property3').value.trim();
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Basic email validation
+            if (!email) {
+                showError('email-error', 'Email is required.');
+                return false;
+            } else if (!regex.test(email)) {
+                showError('email-error', 'Please enter a valid email address.');
+                return false;
+            }
+            return true;
+        }
+    
+        function validatePhone() {
+            const phone = document.getElementById('property4').value.trim();
+            const regex = /^\d{10}$/; // 10 digits only
+            if (!phone) {
+                showError('phone-error', 'Phone number is required.');
+                return false;
+            } else if (!regex.test(phone)) {
+                showError('phone-error', 'Please enter a valid 10-digit phone number.');
+                return false;
+            }
+            return true;
+        }
+    
+        function validatePassword() {
+            const password = document.getElementById('property5').value.trim();
+            if (!password) {
+                showError('password-error', 'Password is required.');
+                return false;
+            } else if (password.length < 8) {
+                showError('password-error', 'Password must be at least 8 characters long.');
+                return false;
+            }
+            return true;
+        }
+    
+        function showError(elementId, message) {
+            document.getElementById(elementId).textContent = message;
+        }
+    
+        function clearErrors() {
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(error => error.textContent = '');
+        }
+    </script>
+
+{% endblock content %}
+
+
+
+
+
+
+   
+
+
+    
+
+
+    
+
+
+
+
+
+
+        
+

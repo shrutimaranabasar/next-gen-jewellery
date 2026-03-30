@@ -1,0 +1,105 @@
+{% extends 'common_links.html' %}
+{% block content %}
+
+
+
+<!-- page-cart -->
+<section class="flat-spacing-8">
+    <div class="container">
+        {% if wishlist_items %}
+        <div class="tf-page-cart">
+            <div class="tf-page-cart-item">
+                <table class="tf-table-page-cart">
+                    <tbody>
+                        {% for item in wishlist_items %}
+                        <tr class="tf-cart-item">
+                            <td class="tf-cart-item_product">
+                                <a class="img-box" href="{% url 'product_detail' item.product.id %}">
+                                    <img src="{{ item.product.product_image.url }}" alt="img-product">
+                                </a>
+                                <div class="cart-info">
+                                    <a class="cart-title link fw-8" style="font-size: large;" href="{% url 'product_detail' item.product.id %}">{{ item.product.product_name }}</a>
+                                    <div class="cart-meta-variant" style="font-size: medium;">Weight - {{ item.product.product_weight }}</div>
+                                </div>
+                            </td>
+                            <td class="tf-cart-item_stock">
+                                <span class="badge {% if item.product.stock == 'In Stock' %}bg-success{% else %}bg-danger{% endif %}">
+                                    {{ item.product.stock }}
+                                </span>
+                            </td>
+                            <td class="tf-cart-item_prices">
+                                <div class="cart-price price fw-8" style="font-size: large;">Rs. {{ item.product.product_price }}</div>
+                            </td>
+                            <td class="tf-cart-item_action">
+                                <button class="btn btn-danger btn-sm remove-wishlist" data-product-id="{{ item.product.id }}">
+                                    Remove
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="tf-page-cart text-center">
+            <h5 class="mb_24">Your wishlist is empty</h5>
+            <p class="mb_24">Check out all the available products and add some to your wishlist.</p>
+            <a href="{% url 'home' %}" class="tf-btn btn-sm radius-3 btn-fill btn-icon animate-hover-btn">
+                Return to Shop <i class="icon icon-arrow1-top-left"></i>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+<!-- /page-cart -->
+
+<!-- SweetAlert and AJAX for Wishlist Removal -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.querySelectorAll('.remove-wishlist').forEach(button => {
+        button.addEventListener('click', function() {
+            let productId = this.getAttribute('data-product-id');
+            Swal.fire({
+                title: "Are you sure?",
+                text: "Do you want to remove this item from your wishlist?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, remove it!"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch(`/wishlist/remove/${productId}/`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': '{{ csrf_token }}',
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            Swal.fire("Removed!", "Item removed from wishlist.", "success")
+                                .then(() => location.reload());
+                        } else {
+                            Swal.fire("Error!", "Failed to remove item.", "error");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        Swal.fire("Error!", "Something went wrong. Please try again.", "error");
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

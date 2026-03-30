@@ -1,0 +1,171 @@
+{% extends 'common_links.html' %}
+{% block content %}
+<!-- page-cart -->
+<section class="flat-spacing-11">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="wrap-sidebar-account">
+                    <ul class="my-account-nav">
+                        <li><span class="my-account-nav-item active">My Profile</span></li>
+                        <li><a href="{% url 'order_history' %}" class="my-account-nav-item">Orders</a></li>
+                        <li><a href="{% url 'customer_logout' %}" class="my-account-nav-item">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="my-account-content account-dashboard">
+                    <div class="mb_60">
+                        <h5 class="fw-5 mb_20">Hello {{ user.first_name|default:user.username }}</h5>
+                        <p>
+                            From your account dashboard, you can view your <a class="text_primary" href="{% url 'order_history' %}">recent orders</a> or manage your profile below.
+                        </p>
+                    </div>
+                    <!-- Profile Display -->
+                    <div class="profile-display mb_60">
+                        <h5 class="fw-5 mb_20">Profile Details</h5>
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Full Name</th>
+                                <td>{{ user.first_name }} {{ user.last_name|default:"" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Email</th>
+                                <td>{{ user.email|default:"N/A" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Phone</th>
+                                <td>{{ user.phone|default:"N/A" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Date Registered</th>
+                                <td>{{ user.date_registered|date:"d M Y H:i" }}</td>
+                            </tr>
+                        </table>
+                        <button class="btn btn-primary mt-3" id="edit-profile-btn">Edit Profile</button>
+                    </div>
+                    <!-- Edit Profile Form (Hidden by Default) -->
+                    <div class="profile-edit mb_60" style="display: none;">
+                        <h5 class="fw-5 mb_20">Edit Profile</h5>
+                        <form method="post" class="needs-validation" novalidate>
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="first_name" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" value="{{ user.first_name }}" required>
+                                <div class="invalid-feedback">Please provide a first name.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="last_name" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" value="{{ user.last_name }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+                                <div class="invalid-feedback">Please provide a valid email.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="text" class="form-control" id="phone" name="phone" value="{{ user.phone }}">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <button type="button" class="btn btn-secondary ms-2" id="cancel-edit-btn">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page-cart -->
+
+<!-- SweetAlert2 and JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // Logout Confirmation
+    const logoutButtons = document.querySelectorAll('#logout-button, #logout-button-mobile');
+    logoutButtons.forEach(button => {
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            Swal.fire({
+                title: 'Are you sure you want to logout?',
+                text: "You will need to log in again to access your account.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, logout!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "{% url 'customer_logout' %}";
+                }
+            });
+        });
+    });
+
+    // Toggle Profile Edit Form
+    document.getElementById('edit-profile-btn').addEventListener('click', function () {
+        document.querySelector('.profile-display').style.display = 'none';
+        document.querySelector('.profile-edit').style.display = 'block';
+    });
+
+    document.getElementById('cancel-edit-btn').addEventListener('click', function () {
+        document.querySelector('.profile-edit').style.display = 'none';
+        document.querySelector('.profile-display').style.display = 'block';
+    });
+
+    // Bootstrap Form Validation
+    (function () {
+        'use strict';
+        var forms = document.querySelectorAll('.needs-validation');
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+
+    // Display Success/Error Messages
+    {% if messages %}
+        {% for message in messages %}
+            Swal.fire({
+                title: '{{ message.tags|title }}!',
+                text: '{{ message }}',
+                icon: '{{ message.tags }}',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        {% endfor %}
+    {% endif %}
+</script>
+
+<!-- Sidebar Account -->
+<div class="btn-sidebar-account">
+    <button data-bs-toggle="offcanvas" data-bs-target="#mbAccount" aria-controls="offcanvas">
+        <i class="icon icon-sidebar-2"></i>
+    </button>
+</div>
+
+<!-- Sidebar Account -->
+<div class="offcanvas offcanvas-start canvas-filter canvas-sidebar canvas-sidebar-account" id="mbAccount">
+    <div class="canvas-wrapper">
+        <header class="canvas-header">
+            <span class="title">SIDEBAR ACCOUNT</span>
+            <span class="icon-close icon-close-popup" data-bs-dismiss="offcanvas" aria-label="Close"></span>
+        </header>
+        <div class="canvas-body sidebar-mobile-append">
+            <ul class="my-account-nav">
+                <li><span class="my-account-nav-item active">My Profile</span></li>
+                <li><a href="{% url 'order_history' %}" class="my-account-nav-item">Orders</a></li>
+                <li><a href="{% url 'customer_logout' %}" class="my-account-nav-item" id="logout-button-mobile">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- End sidebar account -->
+
+{% endblock %}

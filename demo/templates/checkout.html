@@ -1,0 +1,121 @@
+{% extends 'common_links.html' %}
+{% block content %}
+<style>
+body{
+    background-color: rgb(240, 209, 230);
+}
+</style>
+
+           <!-- Display messages -->
+                {% if messages %}
+                    <div class="alert alert-danger">
+                        {% for message in messages %}
+                            {{ message }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+<!-- page-cart -->
+<section class="flat-spacing-11">
+    <div class="container">
+        <div class="tf-page-cart-wrap layout-2">
+            <div class="tf-page-cart-item"> 
+                <h5 class="fw-5 mb_20">Billing Details</h5>
+
+                <form class="form-checkout" method="POST" action="{% url 'checkout' %}">
+                    {% csrf_token %}
+                    <div class="box grid-2">
+                        <fieldset class="fieldset">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" name="first-name" placeholder="First Name" required>
+                        </fieldset>
+                        <fieldset class="fieldset">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="last-name" required>
+                        </fieldset>
+                    </div>
+
+                    <fieldset class="box fieldset">
+                        <label for="address">Address (Including Pincode)</label>
+                        <textarea id="address" name="address" rows="4" cols="50" placeholder="123 Main St, Springfield, IL, USA, 62701" required></textarea>
+                    </fieldset>
+
+                    <fieldset class="box fieldset">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </fieldset>
+
+                    <fieldset class="box fieldset">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </fieldset>
+                </div>
+                     <div class="tf-page-cart-footer">
+                        <div class="tf-cart-footer-inner">
+                            <h5 class="fw-5 mb_20">Your Order</h5>
+
+                            <div class="tf-page-cart-checkout widget-wrap-checkout">
+                                <ul class="wrap-checkout-product">
+                                    {% for item in cart_items %}
+                                    <li class="checkout-product-item">
+                                        <input type="hidden" name="product_id_{{ forloop.counter }}" value="{{ item.product.id }}">
+                                        <figure class="img-product">
+                                            <img src="{{ item.product.product_image.url|default:'/static/default-image.jpg' }}" alt="{{ item.product.product_name }}">
+                                            <span class="quantity">{{ item.quantity }}</span>
+                                        </figure>
+                                        <div class="content">
+                                            <div class="info">
+                                                <p class="name">{{ item.product.product_name }}</p>
+                                            </div>
+                                            <span class="price">Rs. {{ item.product.product_price }}</span>
+                                        </div>
+                                    </li>
+                                    {% empty %}
+                                    <li>No items in cart</li>
+                                    {% endfor %}
+                                </ul>
+
+                                <div class="d-flex justify-content-between line pb_20">
+                                    <h6 class="fw-5">Subtotal</h6>
+                                    <h6 class="fw-5">Rs. {{ final_amount }}</h6>
+                                </div>
+
+                                <div class="d-flex justify-content-between line pb_20">
+                                    <h6 class="fw-5">Final Amount</h6>
+                                    <h6 class="fw-5" id="final-amount-display">Rs. {{ final_amount }}</h6>
+                                </div>
+
+                                <div class="wd-check-payment">
+                                    <div class="fieldset-radio mb_20">
+                                        <input type="radio" name="payment_method" id="Cash_on_delivery" value="Cash_on_delivery" class="tf-check" required>
+                                        <label for="Cash_on_delivery">Cash on Delivery</label>
+                                    </div>
+                                    
+
+                                    <p class="text_black-2 mb_20">
+                                        Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our privacy policy.
+                                    </p>
+
+                                    <div class="box-checkbox fieldset-radio mb_20">
+                                        <input type="checkbox" id="check-agree" name="check-agree" class="tf-check" required>
+                                        <label for="check-agree" class="text_black-2">
+                                            I have read and agree to the website terms and conditions.
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="tf-btn radius-3 btn-fill btn-icon animate-hover-btn justify-content-center">Place Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                </form>
+               
+            </div>
+            
+        </div>
+    </div>
+</section>
+<!-- /page-cart -->
+
+{% endblock %}

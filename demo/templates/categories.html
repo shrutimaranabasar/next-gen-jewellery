@@ -1,0 +1,158 @@
+{% extends 'common_links.html' %}
+{% block title %}GVR Home{% endblock %}
+{% block content %}
+{% load static %}
+ <!-- Slider -->
+ <section class="tf-slideshow slider-effect-fade slider-camp-and-hike">
+  <div dir="ltr" class="swiper tf-sw-slideshow" data-preview="1.6" data-tablet="1" data-mobile="1" data-centered="true" data-space="30" data-loop="true" data-auto-play="false" data-delay="2000" data-speed="1000">
+      <div class="swiper-wrapper">
+          <div class="swiper-slide" lazy="true">
+              <div class="wrap-slider">
+                  <img class="lazyload" data-src="{% static '\images\propety_slider\bg_lookbook.jpg' %}" src="{% static '\images\propety_slider\bg_lookbook.jpg' %}" alt="fashion-slideshow">
+                  <div class="box-content text-center">
+                      <div class="container">
+                          <h2 class="fade-item fade-item-1 heading text_white fw-5">Get Your Dream Home</h2>
+                          <p class="fade-item fade-item-2 text_white">Discover top-quality camping gear for your next trip</p>
+                          <div class="fade-item fade-item-3">
+                              <a href="#" class="tf-btn btn-outline-light fw-5 btn-xl rounded-0"><span>Contact</span><i class="icon icon-arrow-right"></i></a>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="swiper-slide" lazy="true">
+              <div class="wrap-slider">
+                  <img class="lazyload" data-src="{% static '\images\propety_slider\s2.jpeg' %}" src="{% static '\images\propety_slider\s2.jpeg' %}" alt="fashion-slideshow">
+                  <div class="box-content text-center">
+                      <div class="container">
+                          <h2 class="fade-item fade-item-1 heading text_white fw-5">Affordable & Prime Location Plots</h2>
+                          <p class="fade-item fade-item-2 text_white">Start Your Journey Today!</p>
+                          <div class="fade-item fade-item-3">
+                            <a href="#" class="tf-btn btn-outline-light fw-5 btn-xl rounded-0"><span>Contact</span><i class="icon icon-arrow-right"></i></a>
+
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <div class="swiper-slide" lazy="true">
+              <div class="wrap-slider">
+                  <img class="lazyload" data-src="{% static '\images\propety_slider\s3.avif' %}" src="{% static '\images\propety_slider\s3.avif' %}" alt="fashion-slideshow">
+                  <div class="box-content text-center">
+                      <div class="container">
+                          <h2 class="fade-item fade-item-1 heading text_white fw-4">Exclusive Property Listings</h2>
+                          <p class="fade-item fade-item-2 text_white">Best Deals on Residential & Commercial Plots!</p>
+                          <div class="fade-item fade-item-3">
+                            <a href="#" class="tf-btn btn-outline-light fw-5 btn-xl rounded-0"><span>Contact</span><i class="icon icon-arrow-right"></i></a>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="container wrap-navigation">
+      <div class="nav-sw style-white nav-next-slider navigation-next-slider box-icon w_46 round"><span class="icon icon-arrow-left"></span></div>
+      <div class="nav-sw style-white nav-prev-slider navigation-prev-slider box-icon w_46 round"><span class="icon icon-arrow-right"></span></div>
+  </div>
+</section>
+<!-- /Slider -->
+
+<!-- Collection Section -->
+<section class="flat-spacing-18 bg_grey-5 py-5" style="background-image: url(images/collections/bg-camp-and-hike-1.png);">
+  <div class="container">
+      <div class="flat-title wow fadeInUp text-center mb-4" data-wow-delay="0s">
+          <h2 class="title fw-bold">Top Categories</h2>
+          <p class="sub-title text-muted">Explore a variety of property categories.</p>
+      </div>
+
+      <div class="row justify-content-center">
+          {% for category in proprty_categories %}
+              <div class="col-md-6 col-sm-12 mb-4 d-flex align-items-stretch">
+                  <div class="collection-item style-2 hover-img w-100">
+                      <div class="collection-inner text-center">
+                          <a href="{% url 'property_by_category' category.id %}" class="collection-image img-style rounded d-block">
+                              <img class="lazyload img-fluid w-100" 
+                                   data-src="{{ category.image.url }}" 
+                                   src="{{ category.image.url }}" 
+                                   alt="{{ category.name }}" 
+                                   style="height: 250px; object-fit: cover;">
+                          </a>
+                          <div class="collection-content mt-3">
+                              <a href="{% url 'property_by_category' category.id %}" class="tf-btn collection-title hover-icon fs-18 rounded-0">
+                                  <span>{{ category.name }}</span>
+                                  <i class="icon icon-arrow1-top-left"></i>
+                              </a>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          {% empty %}
+              <p class="text-center text-muted">No categories available.</p>
+          {% endfor %}
+      </div>
+  </div>
+</section>
+<!-- /Collection Section -->
+
+
+
+        <!-- Testimonial -->
+        <section class="flat-spacing-18 bg_grey-5">
+          <div class="container">
+              <div class="flat-title title-lg wow fadeInUp" data-wow-delay="0s">
+                  <span class="title">Customer Reviews</span>
+              </div>
+              <div class="wrap-carousel">
+                  <div dir="ltr" class="swiper tf-sw-testimonial" data-preview="3" data-tablet="2" data-mobile="1" data-space-lg="30" data-space-md="15">
+                      <div class="swiper-wrapper">
+                          <div class="swiper-slide">
+                              <div class="testimonial-item bg_white style-column wow fadeInUp" data-wow-delay="0s">
+                                  <div class="rating">
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                  </div>
+                                  <div class="heading">Great Value for the Quality</div>
+                                  <div class="text">
+                                      “Reasonably priced for the quality, an excellent choice for anyone passionate about pickleball.”
+                                  </div>
+                                  <div class="author">
+                                      <div class="name">Robert smith</div>
+                                      <div class="metas">Customer from USA</div>
+                                  </div>
+                                  
+                              </div>
+                          </div>
+                          <div class="swiper-slide">
+                              <div class="testimonial-item bg_white style-column wow fadeInUp" data-wow-delay=".1s">
+                                  <div class="rating">
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                      <i class="icon-star"></i>
+                                  </div>
+                                  <div class="heading">Lightweight and Precise</div>
+                                  <div class="text">
+                                      “The paddle feels super lightweight and easy to control, allowing me to make more precise shots.”
+                                  </div>
+                                  <div class="author">
+                                      <div class="name">Hellen Ase</div>
+                                      <div class="metas">Customer from Japan</span></div>
+                                  </div>
+                              </div>
+                      </div>
+                  </div>
+                  <div class="nav-sw disable-line style-white nav-next-slider nav-next-testimonial lg"><span class="icon icon-arrow-left"></span></div>
+                  <div class="nav-sw disable-line style-white nav-prev-slider nav-prev-testimonial lg"><span class="icon icon-arrow-right"></span></div>
+                  <div class="sw-dots style-2 sw-pagination-testimonial justify-content-center"></div>
+              </div>
+          </div>
+      </section>
+      <!-- /Testimonial -->
+
+
+{% endblock content %}

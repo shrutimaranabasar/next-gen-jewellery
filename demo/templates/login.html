@@ -1,0 +1,71 @@
+
+{% extends 'common_links.html' %}
+{% block content %}
+                        
+    
+        <section class="flat-spacing-10">
+            <div class="container">
+                <div class="tf-grid-layout lg-col-2 tf-login-wrap">
+                    <div class="tf-login-form">
+                        
+                        <div id="login">
+                            <h5 class="mb_36">Log in</h5>
+                            <div>
+                                <form class="" method="POST" id="login-form" action="{% url 'customer_login' %}" accept-charset="utf-8">
+                                    {% csrf_token %}
+                                    <div class="tf-field style-1 mb_15">
+                                        <input class="tf-field-input tf-input" placeholder="" type="email" id="property2" name="username" required>
+                                        <label class="tf-field-label fw-4 text_black-2" for="property3">Email *</label>
+                                    </div>
+                                    <div class="tf-field style-1 mb_30">
+                                        <input class="tf-field-input tf-input" placeholder="" type="password" id="property4" name="password" required>
+                                        <label class="tf-field-label fw-4 text_black-2" for="property4">Password *</label>
+                                    </div>
+                                    
+                                    <div class="">
+                                        <button type="submit" class="tf-btn w-100 radius-3 btn-fill animate-hover-btn justify-content-center">Log in</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tf-login-content">
+                        <h5 class="mb_36">I'm new here</h5>
+                        <p class="mb_20">Sign up for early Sale access plus tailored new arrivals, trends and promotions. To opt out, click unsubscribe in our emails.</p>
+                        <a href="/customer_register" class="tf-btn btn-line">Register<i class="icon icon-arrow1-top-left"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+  
+
+  
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+   
+{% if messages %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        `{% for message in messages %}`
+        Swal.fire({
+            title: "{% if message.tags == 'success' %}Success{% else %}Error{% endif %}",
+            text: "{{ message }}",
+            icon: "{% if message.tags == 'success' %}success{% else %}error{% endif %}",
+            confirmButtonText: "OK"
+        });
+        `{% endfor %}`
+    });
+</script>
+{% endif %}
+{% endblock content %}
+
+
+   
+
+
+    
+
+
+    
+

@@ -1,0 +1,180 @@
+{% extends 'admin/base1.html' %}
+{% load static %}
+{% block content %}
+<head>
+    <style>
+        /* General body styling */
+    
+        /* Detail section styling */
+        .order-details {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-details p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .order-details strong {
+            color: #555;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            margin: 20px 0;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        thead tr {
+            background: #007bff;
+            color: #fff;
+            text-align: center;
+            font-size:20px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            font-size: 16px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        tbody tr:hover {
+            background: #dfeaff;
+            transition: background 0.3s ease-in-out;
+        }
+
+        td {
+            font-size: 20px;
+            text:bold;
+            color: #555;
+            align-text:center;
+        }
+
+
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+    <style>
+        /* Styling for the order details box */
+        .order-details-box {
+            background: #ffffff; /* White background */
+            border: 1px solid #ddd; /* Light gray border */
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            padding: 20px; /* Inner spacing */
+            margin: 20px auto; /* Center it horizontally */
+            max-width: 600px; /* Set a fixed width for the box */
+            font-family: Arial, sans-serif;
+        }
+
+        /* Heading styling */
+        .order-details-box h1 {
+            text-align: center;
+            font-size: 24px;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        /* Paragraph styling for details */
+        .order-details-box .order-info p {
+            font-size: 16px;
+            line-height: 1.6; /* Increase readability */
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .order-details-box .order-info strong {
+            color: #222; /* Darker color for labels */
+        }
+        .item-img {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            justify-content: center; /* Centers the image horizontally */
+            align-items: center; /* Centers the image vertically */
+            border-radius: 8px; /* Optional: Rounded corners */
+            background: #f9f9f9; /* Optional: Light background for contrast */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: Shadow effect */
+        }
+
+    </style>
+
+
+<body class="fade-in">
+
+<!-- Order Details -->
+<div class="order-details-box">
+    <h1>Order #{{ checkout.id }} Details</h1>
+    <div class="order-info">
+        <p><strong>Customer:</strong> {{ checkout.first_name }} {{ checkout.last_name }}</p>
+        <p><strong>Email:</strong> {{ checkout.email }}</p>
+        <p><strong>Mobile:</strong> {{ checkout.mobile_number }}</p>
+        <p><strong>Address:</strong>
+            {{ checkout.address }}
+        </p>
+        <p><strong>Total Amount:</strong> ₹{{ checkout.total_amount }}</p>
+        <p><strong>Status:</strong> {{ checkout.status }}</p>
+        <p><strong>Payment Method:</strong> {{ checkout.payment_method }}</p>
+    </div>
+    <a href="{% url 'view_label' checkout.id %}" class="btn btn-success" style="display: block; margin-top: 20px; text-align: center;">
+        Download PDF
+    </a>
+</div>
+
+
+
+<!-- Cart Items -->
+<h2 style="text-align: center; margin-bottom: 10px;">Cart Items</h2>
+<table  id="table-records"
+        class="table table-responsive-md  table-bordered table-hover table-striped"
+        cellspacing="0" width="100%">
+    <hr class="btn-danger">
+    <thead>
+    <tr>
+        <th class="text-center" >Product Image</th>
+        <th class="text-center">Product Name</th>
+        <th class="text-center">Quantity</th>
+        <th class="text-center">Price</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for item in cart_items %}
+    <tr>
+        <td class="text-center">
+            <div class="item-img">
+            <a href="product-template.html" >
+                <img src="{{ item.product_image.url }}" class="img-fluid" alt="p-1">
+            </a>
+        </div>
+        </td>
+        <td class="text-center"><b>{{ item.product_name }}</b></td>
+        <td class="text-center"><b>{{ item.quantity }}</b></td>
+        <td class="text-center"><b>₹{{ item.product_price }}</b></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+{% endblock content %}

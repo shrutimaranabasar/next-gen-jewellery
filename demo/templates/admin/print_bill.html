@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Label</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .label-container {
+            width: 4in;
+            height: 6in;
+            background: white;
+            padding: 20px;
+            margin: auto;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .section p {
+            font-size: 12px;
+            margin: 2px 0;
+        }
+
+        .barcode {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .barcode img {
+            width: 200px;
+            height: 50px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            text-decoration: none;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="label-container">
+    <!-- FROM Section -->
+    <div class="section">
+        <h2>FROM:</h2>
+        <p><strong>Company Name:</strong> CORE TECHNOLOGIES</p>
+        <p><strong>Address:</strong> Lower ground floor
+        Chaitanya Nagar, Vidya Nagar, Hubballi 580031</p>
+        <p><strong>Phone:</strong> +91 9742986424</p>
+        <P><strong>Email:</strong>coretechnologies@gmail.com</P>
+    </div>
+
+    <!-- TO Section -->
+    <div class="section">
+        <h2>TO:</h2>
+        <p><strong>Name:</strong> {{ checkout.first_name }} {{ checkout.last_name }}</p>
+        <p><strong>Address:</strong> {{ checkout.address_line_1 }}<br>
+            <br>
+            {{ checkout.city }}, {{ checkout.state }}, - {{ checkout.postcode }}
+        </p>
+        <p><strong>Phone:</strong> {{ checkout.mobile_number }}</p>
+
+    </div>
+
+    <!-- ORDER Section -->
+    <div class="section">
+        <h2>ORDER DETAILS:</h2>
+        <p><strong>Order ID:</strong> {{ checkout.id }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ checkout.total_amount }}</p>
+        <p><strong>Payment Method:</strong> {{ checkout.payment_method }}</p>
+    </div>
+
+    <!-- Barcode -->
+    <div class="barcode">
+        <img src="https://barcode.tec-it.com/barcode.ashx?data={{ checkout.id }}&code=Code128&dpi=96" alt="Barcode">
+    </div>
+
+    <!-- Print & Download Buttons -->
+    <div class="btn-container">
+        <button class="btn" onclick="window.print()">Print</button>
+    </div>
+</div>
+</body>
+</html>

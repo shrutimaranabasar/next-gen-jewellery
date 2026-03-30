@@ -1,0 +1,122 @@
+{% extends 'admin/base1.html' %}
+
+{% load static %}
+{% block content %}
+<!-- Filter Form -->
+<form method="GET" action="{% url 'viewproducts' %}">
+    <div class="row g-3 mb-4 align-items-end">
+        <div class="col-md-4">
+            <label for="category" class="form-label">Category</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">All Categories</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                    {{ category.category_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-1 text-end">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a href="{% url 'viewproducts' %}" class="btn btn-secondary">Clear</a>
+        </div>
+    </div>
+</form>
+
+<!-- Show 'No Products Available' if no match found -->
+{% if no_products %}
+    <div class="alert alert-warning text-center mt-4">No products available</div>
+{% endif %}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped" id="productsTable">
+        <thead class="thead-dark">
+            <tr>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>MRP Price</th>
+                <th>Price</th>
+                <th>Weight</th>
+                <th>Brand</th>
+                <th>Material</th>
+                <th>Gemstone Type</th>
+                <th>Size</th>
+                <th>Total Quantity</th>
+                <th>Stock</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>
+                    {% if product.product_image %}
+                        <img src="{{ product.product_image.url }}" alt="{{ product.product_name }}" 
+                             style="width: 80px; height: 80px; object-fit: cover;">
+                    {% else %}
+                        <span class="text-muted">No Image</span>
+                    {% endif %}
+                </td>
+                <td>{{ product.product_name }}</td>
+                <td>{{ product.category.category_name }}</td>
+                <td>₹{{ product.product_mrp }}</td>
+                <td>₹{{ product.product_price }}</td>
+                <td>{{ product.product_weight }}</td>
+                <td>{{ product.product_brand }}</td>
+                <td>{{ product.material }}</td>
+                <td>{{ product.gemstone_type|default_if_none:"N/A" }}</td>
+                <td>{{ product.size|default_if_none:"N/A" }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>
+                    <span class="badge {% if product.stock == 'In Stock' %}bg-success{% else %}bg-danger{% endif %}">
+                        {{ product.stock }}
+                    </span>
+                </td>
+                <td>{{ product.created_at|date:"d M Y" }}</td>
+                <td>
+                    <a href="{% url 'updateproduct' product.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <button class="btn btn-danger" onclick="confirmDelete({{ product.id }})">Delete</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="14" class="text-center">No products found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Add DataTables for enhanced table functionality -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#productsTable').DataTable({
+            "order": [[12, 'desc']],  // Sort by Created At descending by default
+            "dom": '<"top"f>rt<"bottom"lip><"clear">'
+        });
+    });
+
+    function confirmDelete(productId) {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This product will be permanently deleted!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/delete_product/" + productId;
+            }
+        });
+    }
+</script>
+
+{% endblock %}

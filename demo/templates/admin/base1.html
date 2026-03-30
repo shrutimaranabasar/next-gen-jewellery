@@ -1,0 +1,223 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+/>
+
+
+
+    
+<style>
+    body {
+    display: flex;
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+/* Sidebar styles */
+.sidebar {
+    width: 250px;
+    background-color: #343a40;
+    color: white;
+    position: fixed;
+    height: 100%;
+    padding-top: 20px;
+    transition: all 0.3s;
+    z-index: 1000;
+    overflow-x: hidden;
+}
+.sidebar.collapsed {
+    width: 60px;
+}
+.sidebar-header {
+    padding: 10px 15px;
+    text-align: center;
+    position: relative;
+}
+.sidebar a {
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    text-decoration: none;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+.sidebar a:hover {
+    background-color: #495057;
+}
+.sidebar a i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+.sidebar.collapsed a span {
+    display: none;
+}
+.sidebar.collapsed a i {
+    margin-right: 0;
+}
+.sidebar.collapsed .sidebar-header h4 {
+    display: none;
+}
+.toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    cursor: pointer;
+}
+.toggle-btn.collapsed {
+    right: 50%;
+    transform: translate(50%, -50%);
+}
+/* Main content */
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    flex-grow: 1;
+    width: 100%;
+    transition: all 0.3s;
+}
+.main-content.collapsed {
+    margin-left: 60px;
+}
+/* Navbar */
+.navbar {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+}
+/* Hover effect for collapsed sidebar */
+.sidebar.collapsed:hover {
+    width: 250px;
+}
+.sidebar.collapsed:hover a span {
+    display: inline-block;
+}
+.sidebar.collapsed:hover a i {
+    margin-right: 15px;
+}
+.sidebar.collapsed:hover .sidebar-header h4 {
+    display: block;
+}
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+    .sidebar-header h4 {
+        display: none;
+    }
+    .main-content {
+        margin-left: 60px;
+    }
+    .sidebar a span {
+        display: none;
+    }
+    .sidebar a i {
+        margin-right: 0;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4 style="color: aliceblue;">Admin</h4>
+            <div class="toggle-btn" id="toggleBtn">
+            </div>
+        </div>
+        <a href="{% url 'admindashboard' %}"><i class="fas fa-home"></i><span>Dashboard</span></a>
+        <a href="{% url 'customer_list' %}"><i class="fas fa-user"></i><span>View All Customers</span></a>
+        <a href="{% url 'addcategory' %}"><i class="fas fa-plus-circle"></i><span>Add Category</span></a>
+        <a href="{% url 'viewcategory' %}"><i class="fas fa-list"></i><span>View Category</span></a>
+
+                <a href="{% url 'addproduct' %}"><i class="fas fa-plus-circle"></i><span>Add Product</span></a>
+        <a href="{% url 'viewproducts' %}"><i class="fas fa-list"></i><span>View Product</span></a>
+        <a href="{% url 'checkout_admin_view' %}"><i class="fas fa-boxes"></i><span>Customers Orders</span></a>
+    
+        <a href="{% url 'admin_logout' %}"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <button class="btn btn-primary" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <!-- Rest of navbar content -->
+        </nav>
+
+        <!-- Page Content -->
+        <div class="container mt-4">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const mobileToggle = document.getElementById('mobileToggle');
+
+            // Toggle sidebar
+            function toggleSidebar() {
+                sidebar.classList.toggle('collapsed');
+                mainContent.classList.toggle('collapsed');
+                toggleBtn.classList.toggle('collapsed');
+                toggleBtn.innerHTML = sidebar.classList.contains('collapsed') ? 
+                    '<i class="fas fa-chevron-right"></i>' : 
+                    '<i class="fas fa-chevron-left"></i>';
+                
+                // Store state in localStorage
+                localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+            }
+
+            // Check stored state
+            const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+            if (isCollapsed) {
+                sidebar.classList.add('collapsed');
+                mainContent.classList.add('collapsed');
+                toggleBtn.classList.add('collapsed');
+                toggleBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            }
+
+            // Add event listeners
+            toggleBtn.addEventListener('click', toggleSidebar);
+            mobileToggle.addEventListener('click', toggleSidebar);
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.add('collapsed');
+                    mainContent.classList.add('collapsed');
+                } else {
+                    sidebar.classList.remove('collapsed');
+                    mainContent.classList.remove('collapsed');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

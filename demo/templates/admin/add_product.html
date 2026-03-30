@@ -1,0 +1,108 @@
+{% extends 'admin/base1.html' %}
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h5 style="text-align: center;">Add Product</h5>
+  <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+        <!-- Category Selection -->
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select class="form-control" id="category" name="category" required>
+                <option value="">Select a category</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.category_name }}</option>
+                {% endfor %}
+            </select>
+        </div><br/>
+
+      <!-- Product Name -->
+      <div class="form-group">
+        <label for="product_name">Product Name</label>
+        <input type="text" class="form-control" id="product_name" name="product_name" required>
+      </div><br/>
+
+      <!-- Product Description -->
+      <div class="form-group">
+        <label for="product_description">Product Description</label>
+        <textarea rows="4" name="product_description" placeholder="Product description" class="custom-textarea"></textarea>
+      </div><br/>
+
+      <div class="form-group">
+        <label for="product_mrp">MRP Product Price</label>
+        <input type="number" class="form-control" id="product_mrp" name="product_mrp" required>
+      </div><br/>
+
+      <!-- Product Price -->
+      <div class="form-group">
+        <label for="product_price">Product Price</label>
+        <input type="number" class="form-control" id="product_price" name="product_price" required>
+      </div><br/>
+
+      <!-- Product Weight -->
+      <div class="form-group">
+        <label for="product_weight">Product Weight</label>
+        <input type="text" class="form-control" id="product_weight" name="product_weight" placeholder="Example: 15g or 0.5oz" required>
+      </div><br/>
+
+      <!-- Product Brand -->
+      <div class="form-group">
+        <label for="product_brand">Product Brand</label>
+        <input type="text" class="form-control" id="product_brand" name="product_brand" required>
+      </div><br/>
+
+      <!-- Material -->
+      <div class="form-group">
+        <label for="material">Material</label>
+        <input type="text" class="form-control" id="material" name="material" placeholder="Example: 925 Sterling Silver" required>
+      </div><br/>
+
+      <!-- Gemstone Type -->
+      <div class="form-group">
+        <label for="gemstone_type">Gemstone Type</label>
+        <input type="text" class="form-control" id="gemstone_type" name="gemstone_type" placeholder="Example: Diamond, Sapphire">
+      </div><br/>
+
+      <!-- Size -->
+      <div class="form-group">
+        <label for="size">Size</label>
+        <input type="text" class="form-control" id="size" name="size" placeholder="Example: 7 (US), 16mm">
+      </div><br/>
+
+      <!-- Product Image -->
+      <div class="form-group">
+        <label for="product_image">Product Image</label>
+        <input type="file" class="form-control" id="product_image" name="product_image" required>
+      </div><br/>
+
+      <!-- Product Quantity -->
+      <div class="form-group">
+        <label for="quantity">Product Quantity</label>
+        <input type="number" class="form-control" id="quantity" name="quantity" required>
+      </div><br/>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+
+<!-- SweetAlert for Success Messages -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% if messages %}
+  {% for message in messages %}
+      <script>
+          Swal.fire({
+              title: "Success!",
+              text: "{{ message }}",
+              icon: "success",
+              timer: 2000,
+              showConfirmButton: false
+          }).then(() => {
+              window.location.href = "{% url 'viewproducts' %}";
+          });
+      </script>
+  {% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,322 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="author" content="themesflat.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+   <!-- font -->
+   <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+   <!-- Icons -->
+   <link rel="stylesheet" href="{% static 'fonts/font-icons.css' %}">
+   <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+   <link rel="stylesheet" href="{% static 'css/image-compare-viewer.min.css' %}">
+   <link rel="stylesheet" href="{% static 'css/swiper-bundle.min.css' %}">
+   <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+   <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}"/>
+    <!-- Favicon and Touch Icons  -->
+    <link rel="shortcut icon" href="{% static 'images/logo/favicon.png' %}">
+    <link rel="apple-touch-icon-precomposed" href="{% static 'images/logo/favicon.png' %}">
+
+</head>
+<body class="preload-wrapper">
+
+  <div id="wrapper">
+       <!-- header -->
+        <header id="header" class="header-default header-uppercase  header-scroll-white">
+            <div class="container-full px_15 lg-px_40">
+                <div class="row wrapper-header align-items-center">
+                    <div class="col-md-4 col-3 tf-lg-hidden">
+                        
+                    </div>
+                    <div class="col-xl-3 col-md-4 col-6">
+                        <a href="/" class="logo-header">
+                            <img src="{% static 'images\logo\logo.jpg' %}" alt="logo" class="logo white-logo">
+                            <img src="{% static 'images\logo\logo.jpg' %}" alt="logo" class="logo dark-logo"> NextGen Jewellery
+                        </a>
+                    </div>
+                    <div class="col-xl-6 tf-md-hidden">
+                        <nav class="box-navigation text-center">
+                            <ul class="box-nav-ul d-flex align-items-center justify-content-center gap-30">
+                                <li class="menu-item"><a href="{% url 'home' %}" class="item-link">Home</a></li>
+                                 <li class="menu-item"><a href="{% url 'all_products_by_filter' %}" class="item-link">Products</a></li>
+
+                            
+                              
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="col-xl-3 col-md-4 col-3">
+                        <ul class="nav-icon d-flex justify-content-end align-items-center gap-20">
+                           
+                            {% if user.is_authenticated %}
+                            <li class="nav-account"><a href="{% url 'customer_profile' %}"  class="nav-icon-item align-items-center gap-10"><i class="icon icon-account"></i> <span class="text">{{user.first_name}}</span></a></li>
+
+                             {% else %}
+                            <li class="nav-account"><a href="/customer_login"  class="nav-icon-item align-items-center gap-10"><i class="icon icon-account"></i> <span class="text">Login</span></a></li>
+
+                            {% endif %}
+                            {% if user.is_authenticated %}
+                            <li class="nav-wishlist"><a href="{% url 'view_wishlist' %}" class="nav-icon-item  align-items-center gap-10"><i class="icon icon-heart"></i><span class="text">Wishlist</span></a></li>
+
+                            <li class="nav-cart cart-lg"><a href="{% url 'cart_view' %}" class="nav-icon-item align-items-center gap-10" >
+                                <i class="icon icon-bag"></i><span class="text">Cart</span></a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- /header -->
+           
+
+
+    <!-- Main content of the page -->
+    <main>
+        {% block content %}
+        
+        {% endblock %}
+    </main>
+
+  
+
+  
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.getElementById('logout-button').addEventListener('click', function (event) {
+        event.preventDefault(); // Prevent the default link action
+
+        Swal.fire({
+            title: 'Are you sure you want to logout?',
+            text: "You will need to log in again to access your account.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, logout!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "{% url 'customer_logout' %}";
+            }
+        });
+    });
+</script>
+
+
+
+ 
+ 
+
+
+    <!-- modal quick_view -->
+<!-- modal quick_view -->
+<div class="modal fade modalDemo" id="quick_view">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="header">
+                <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
+            </div>
+            <div class="wrap">
+                <div class="tf-product-media-wrap">
+                    <div dir="ltr" class="swiper tf-single-slide">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="item">
+                                    <img id="quickViewImage" 
+                                    src="" alt="Product Image">
+                                </div>
+                            </div>    
+                        </div>
+                    </div>
+                </div>
+                <div class="tf-product-info-wrap position-relative">
+                    <div class="tf-product-info-list">
+                        <div class="tf-product-info-title">
+                            <h5><a class="link" href="javascript:void(0);" id="quickViewName"></a></h5>
+                        </div>
+                        
+                        <div class="tf-product-info-price">
+                            <div class="price" id="quickViewPrice"></div>
+                        </div>
+                        <div class="tf-product-description">
+                            <p id="quickViewDescription"></p>
+                        </div>
+                        <div class="tf-product-additional-info">
+                            <p><strong>Type:</strong> <span id="quickViewType"></span></p>
+                            <p><strong>Weight:</strong> <span id="quickViewWeight"></span></p>
+                            <p><strong>Origin:</strong> <span id="quickViewOrigin"></span></p>
+                            <p><strong>Freshness:</strong> <span id="quickViewFreshness"></span></p>
+                            <p><strong>Stock Status:</strong> <span id="quickViewStock"></span></p>
+                        </div>
+                        <div class="tf-product-info-buy-button">
+                            <form>
+                                <a href="#"   id="quickViewDetailLink" class="tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn">
+                                    <span>View Full Details </span>
+                                </a>
+                            </form>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /modal quick_view -->
+
+    <!-- /modal quick_view -->
+
+<!-- gotop -->
+<div class="progress-wrap">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear 0s; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 286.138;"></path>
+    </svg>
+</div>
+<!-- /gotop -->
+
+
+
+    <!-- footer -->
+    <footer id="footer" class="footer md-pb-70 bg_black">
+      <div class="footer-wrap">
+          <div class="footer-bottom">
+              <div class="container">
+                  <div class="row">
+                      <div class="col-12">
+                          <div class="footer-bottom-wrap d-flex gap-20 flex-wrap justify-content-between align-items-center">
+                              <div class="footer-menu_item">© 2024 Ecomus Store. All Rights Reserved</div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </footer>
+  <!-- /footer -->
+  </div>
+
+    <script type="text/javascript" src="{% static 'js/bootstrap.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/jquery.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/swiper-bundle.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/carousel.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/bootstrap-select.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/lazysize.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/bootstrap-select.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/count-down.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/wow.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/nouislider.min.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/multiple-modal.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/main.js' %}"></script>
+    <script type="text/javascript" src="{% static 'js/shop.js' %}"></script>
+    <script src="{% static 'js/sibforms.js' %}" ></script>
+
+ 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    function loadQuickView(productId) {
+        fetch(`/get-product/${productId}/`)
+        .then(response => response.json())
+        .then(data => {
+            // Check if data is received correctly
+            if (!data) {
+                console.error("No product data received!");
+                return;
+            }
+    
+           document.getElementById("quickViewImage").src = data.image;
+            document.getElementById("quickViewName").innerText = data.name;
+            document.getElementById("quickViewPrice").innerText = `₹${data.price.toFixed(2)}`;
+            document.getElementById("quickViewDescription").innerText = data.description;
+            document.getElementById("quickViewType").innerText = data.type;
+            document.getElementById("quickViewWeight").innerText = data.weight;
+            document.getElementById("quickViewOrigin").innerText = data.origin;
+            document.getElementById("quickViewFreshness").innerText = data.freshness;
+            document.getElementById("quickViewStock").innerText = data.stock;
+    
+            // Update "View Full Details" button inside Quick View modal
+            let detailLink = document.getElementById("quickViewDetailLink");
+            if (detailLink) {
+                detailLink.href = `/product-detail/${data.id}/`;
+            } else {
+                console.warn("Detail link button not found.");
+            }
+    
+            // Open the modal
+            let quickViewModal = new bootstrap.Modal(document.getElementById("quick_view"));
+            quickViewModal.show();
+        })
+        .catch(error => {
+            console.error("Error loading product details:", error);
+        });
+    }
+</script>
+
+<!-- SweetAlert and AJAX for add to cart -->
+
+
+
+ 
+
+<!-- SweetAlert and AJAX for Wishlist -->
+
+<script>
+    function addToWishlist(productId) {
+        fetch(`/wishlist/add/${productId}/`, {
+            method: "GET",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            let icon = document.getElementById(`wishlist-icon-${productId}`);
+    
+            if (data.status === "added") {
+                icon.classList.add("wishlist-active");  // Highlight the icon
+                Swal.fire({
+                    title: "Added!",
+                    text: "Item has been added to your wishlist.",
+                    icon: "success",
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+            } else if (data.status === "exists") {
+                Swal.fire({
+                    title: "Already Added!",
+                    text: "This item is already in your wishlist.",
+                    icon: "info",
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            Swal.fire({
+                title: "Oops!",
+                text: "Something went wrong. Please check login.",
+                icon: "error",
+                timer: 2000,
+                showConfirmButton: false
+            });
+        });
+    }
+</script>
+
+
+
+      
+
+</body>
+</html>
